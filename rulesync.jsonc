@@ -57,12 +57,6 @@
     },
     {
       "transport": "git",
-      "source": "https://github.com/tt-a1i/archify",
-      "path": ".",
-      "skills": ["archify"],
-    },
-    {
-      "transport": "git",
       "source": "https://github.com/pbakaus/impeccable",
       "path": ".agents/skills",
       "skills": ["impeccable"],
@@ -72,6 +66,12 @@
       "source": "https://github.com/herdrdev/herdr.git",
       "path": "skills",
       "skills": ["herdr"],
+    },
+    {
+      "transport": "git",
+      "source": "https://github.com/tonkotsuboy/explainer-video-skill.git",
+      "path": "skills",
+      "skills": ["explainer-video"],
     },
   ],
 }
