@@ -12,7 +12,7 @@ bug-fix: opencode-go/deepseek-v4.1-flash#max
 perf-issue: opencode-go/deepseek-v4.1-flash#max
 hillclimb: opencode-go/deepseek-v4.1-flash#max
 judgment and prose: opencode-go/deepseek-v4.1-flash#max
-arena runners: gemini-pro-orchestrator-neon, opencode-go/deepseek-v4.1-flash#max
-arena cross-judge pool: gemini-pro-orchestrator-neon, opencode-go/deepseek-v4.1-flash#max
+arena runners: gemini-4-neon-high, opencode-go/deepseek-v4.1-flash#max
+arena cross-judge pool: gemini-4-neon-high, opencode-go/deepseek-v4.1-flash#max
 swarm workers: opencode-go/deepseek-v4.1-flash#max
-interrogate reviewers: gemini-pro-orchestrator-neon, opencode-go/deepseek-v4.1-flash#max
+interrogate reviewers: gemini-4-neon-high, opencode-go/deepseek-v4.1-flash#max

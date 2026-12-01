@@ -4,7 +4,7 @@
     "mattpocock/skills": {
       "requestedRef": "main",
       "resolvedRef": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "resolvedAt": "2026-12-01T02:48:25.370Z",
+      "resolvedAt": "2026-12-01T03:34:24.759Z",
       "skills": {
         "domain-modeling": {
           "integrity": "sha256-e4c429b46e6e36ab8a2982d6ee773fe419ffbcc3ebfc8fdcf0ca2915ea92dbe8"
@@ -22,7 +22,7 @@
     "mattpocock/skills@main:.": {
       "requestedRef": "main",
       "resolvedRef": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "resolvedAt": "2026-12-01T02:48:25.433Z",
+      "resolvedAt": "2026-12-01T03:34:24.821Z",
       "skills": {
         "grill-me": {
           "integrity": "sha256-5a13e157f85835632b132390a162d234822658b6a544f31cc2578280062bd044"
@@ -40,7 +40,7 @@
     "cursor/plugins#path=pstack/skills": {
       "requestedRef": "main",
       "resolvedRef": "eb55343ae3a4756eb49fee9367d1e870992414b4",
-      "resolvedAt": "2026-12-01T02:48:28.849Z",
+      "resolvedAt": "2026-12-01T03:34:33.553Z",
       "skills": {
         "figure-it-out": {
           "integrity": "sha256-10ed2112e1f502cb1ad1d4ce891b6b2321eb65eab1c51e99fd0409f7e99e2d22"
@@ -228,7 +228,7 @@
     "cursor/plugins#path=cursor-team-kit/skills": {
       "requestedRef": "main",
       "resolvedRef": "eb55343ae3a4756eb49fee9367d1e870992414b4",
-      "resolvedAt": "2026-12-01T02:48:30.502Z",
+      "resolvedAt": "2026-12-01T03:34:36.672Z",
       "skills": {
         "control-cli": {
           "integrity": "sha256-3e0e7327e452ed4540e1e3e131b1657eb1dad517f5398b59ad9d80f3b9b7c609"
@@ -250,7 +250,7 @@
     "ast-grep/agent-skill": {
       "requestedRef": "main",
       "resolvedRef": "0613dc7f82bbfb3b557380b54726b92f73358460",
-      "resolvedAt": "2026-12-01T02:48:33.217Z",
+      "resolvedAt": "2026-12-01T03:34:45.660Z",
       "skills": {
         "ast-grep": {
           "integrity": "sha256-0912907f55fd6be4c6b9cd905622a9688240a30811d2c413bfaab70ce387a224"
@@ -267,8 +267,8 @@
     },
     "pbakaus/impeccable": {
       "requestedRef": "main",
-      "resolvedRef": "5b00d74e3b1cf63755ddba87c59fc85b0b6eed43",
-      "resolvedAt": "2026-12-01T02:48:36.621Z",
+      "resolvedRef": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "resolvedAt": "2026-12-01T03:34:53.806Z",
       "skills": {
         "impeccable": {
           "integrity": "sha256-d738d02b107ffc271b89f1a5f3429c254ff3768ee64d984fb6c2b3f78d012cfb"
@@ -282,7 +282,7 @@
     "herdrdev/herdr": {
       "requestedRef": "master",
       "resolvedRef": "e8d7d9705a7a2c89cef4dd42079379f05685af87",
-      "resolvedAt": "2026-12-01T02:48:39.973Z",
+      "resolvedAt": "2026-12-01T03:34:59.741Z",
       "skills": {
         "herdr": {
           "integrity": "sha256-07c8c14a16855d083c6cfc23b6658a544f751935fb836e1a007dc5f9a28a1ae2"
@@ -296,7 +296,7 @@
     "tonkotsuboy/explainer-video-skill": {
       "requestedRef": "main",
       "resolvedRef": "0d6873e904ef9b3b47ee2a5ae95216efccefd68e",
-      "resolvedAt": "2026-12-01T02:48:42.694Z",
+      "resolvedAt": "2026-12-01T03:35:04.518Z",
       "skills": {
         "explainer-video": {
           "integrity": "sha256-70fa3005ea7939408375a989dcd23fb772df0f48fb43b00b7ef40ad7187e12e2"
