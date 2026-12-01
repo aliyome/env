@@ -3,111 +3,44 @@
   "sources": {
     "mattpocock/skills": {
       "requestedRef": "main",
-      "resolvedRef": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
-      "resolvedAt": "2026-11-30T07:46:02.530Z",
+      "resolvedRef": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "resolvedAt": "2026-12-01T02:48:25.370Z",
       "skills": {
-        "research": {
-          "integrity": "sha256-df131984eac7a34957991e521cadaf314c63fa9a87656997df44d49b635d0526"
-        },
         "domain-modeling": {
-          "integrity": "sha256-ab85be59e268148a45836cb45904e44163f2263a9cd451c1e42cb8d5dbe0929d"
-        },
-        "wayfinder": {
-          "integrity": "sha256-87b6daa3b8428b01d16a2939f9364d06ce1901c12325507f66e8363c74efe02f"
-        },
-        "setup-matt-pocock-skills": {
-          "integrity": "sha256-e23001df24f4507c5275b2144fed9268e0468c7d61d643a78f83345dec2dfa83"
-        },
-        "diagnosing-bugs": {
-          "integrity": "sha256-bccb1855753ec4d07a1c0df85476a383b5a89d33d7726e9bb5d8014121307874"
-        },
-        "code-review": {
-          "integrity": "sha256-03503c0416f951e0ad88a8e69e41176a73abe96bcf671d94d877fb08305c4363"
-        },
-        "to-tickets": {
-          "integrity": "sha256-ccd7154627324098c89aee6b1fc725234cf56547f8114dcfa00f016dfa3e26df"
-        },
-        "ask-matt": {
-          "integrity": "sha256-e940edda9eb590b33014332686ce20e88c3db319a92d7548164850288002457c"
-        },
-        "wizard": {
-          "integrity": "sha256-d5467ba49ab8e4b88be2932eb0343fc2f33e9dd916f6832038574a6a8922b660"
-        },
-        "improve-codebase-architecture": {
-          "integrity": "sha256-bb2b46f09aa3640009ec4a4a6fd9a03c8a03b752d30f924b5bb5bbeb8a732d2e"
-        },
-        "to-spec": {
-          "integrity": "sha256-f8041146ec1678c32304f46c9de99b73a4b5dadf664e35a8124be47c4cfe3196"
-        },
-        "codebase-design": {
-          "integrity": "sha256-35bfe62d56c0ae786a01540ca492232d588c119c3e2a19bcd2d49627b162c07c"
-        },
-        "triage": {
-          "integrity": "sha256-1ec33672b2ac2ca02c906f204b3bfb819c7f37bfe1df033871bffaaf222fb1f6"
-        },
-        "prototype": {
-          "integrity": "sha256-492e4433fcd9cf88c0854aba063829ee248b208849e5827a45da8424199fd10f"
-        },
-        "pr": {
-          "integrity": "sha256-556671c9cfe315c003b3e05bb8c58ad0a75fcde32c67e8cf82a9069c80a92854"
+          "integrity": "sha256-e4c429b46e6e36ab8a2982d6ee773fe419ffbcc3ebfc8fdcf0ca2915ea92dbe8"
         },
         "grill-with-docs": {
           "integrity": "sha256-6b1292031c4f38a11309b9dad9be1141c1921c6edf86d1ae6da8b048fa71a349"
-        },
-        "retro": {
-          "integrity": "sha256-33e50d2e1b6da392645e0dee2f5ac3b1ca03b3d1c3aa39e9d25269656b4d4714"
-        },
-        "implement": {
-          "integrity": "sha256-6d558f3f35fb0f1db27d937b1c5025683fe1e307c2c12bc93cd349b91d7f824c"
-        },
-        "implement-spec": {
-          "integrity": "sha256-7b1521836c864541c71209e688dc737a73a29cc2493d491522a9c214d03a79f1"
-        },
-        "tdd": {
-          "integrity": "sha256-b86dc370fd2ff43ba9c21e54fba9b1f4927f838177ff314a9528fc7243eb624c"
         }
       },
       "skillSelection": [
-        "*"
+        "domain-modeling",
+        "grill-with-docs"
       ],
       "skillsPath": "skills/engineering"
     },
     "mattpocock/skills@main:.": {
       "requestedRef": "main",
-      "resolvedRef": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
-      "resolvedAt": "2026-11-30T07:46:10.665Z",
+      "resolvedRef": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "resolvedAt": "2026-12-01T02:48:25.433Z",
       "skills": {
         "grill-me": {
           "integrity": "sha256-5a13e157f85835632b132390a162d234822658b6a544f31cc2578280062bd044"
         },
         "grilling": {
           "integrity": "sha256-f51b8d5b32e80943ca65882933d5adf8bc85135ed4b3ff76d33a8d8d9f331b87"
-        },
-        "handoff": {
-          "integrity": "sha256-4f617ccf1f815c05bec26b782c69e46ee84e3d47c06532041e95e742c78d102c"
-        },
-        "teach": {
-          "integrity": "sha256-cc0450dcd5862720c93b63e24b3309b9889032d36958ef71f5e0fabbe102ad89"
-        },
-        "to-questionnaire": {
-          "integrity": "sha256-915ac22f1133fd4a7899ac6536e704cae57f1104d45745b32193d1572332868f"
-        },
-        "wait-what": {
-          "integrity": "sha256-5b47637fa230778ae2903048cfc9b75a614f49da268264274c35c23fe2008ccd"
-        },
-        "writing-for-agents": {
-          "integrity": "sha256-0071124a923559493bc8924a90fb87bceb048d31ad2ce785fa4281d7c506bfa7"
         }
       },
       "skillSelection": [
-        "*"
+        "grill-me",
+        "grilling"
       ],
       "skillsPath": "skills/productivity"
     },
     "cursor/plugins#path=pstack/skills": {
       "requestedRef": "main",
-      "resolvedRef": "4d5593ed7f5d978ab643800443aad3d8c131d289",
-      "resolvedAt": "2026-11-30T07:46:14.341Z",
+      "resolvedRef": "eb55343ae3a4756eb49fee9367d1e870992414b4",
+      "resolvedAt": "2026-12-01T02:48:28.849Z",
       "skills": {
         "figure-it-out": {
           "integrity": "sha256-10ed2112e1f502cb1ad1d4ce891b6b2321eb65eab1c51e99fd0409f7e99e2d22"
@@ -197,7 +130,7 @@
           "integrity": "sha256-460b720f769435b811749f582d0ca064ebcd2cbe3600c45425eb9f32058e26b0"
         },
         "statechart": {
-          "integrity": "sha256-eb71dd664ff35eec0c217093113cae94108aea7b8b807cd9c7ee36a3f156cafe"
+          "integrity": "sha256-fcff2a8bad5c4fc9da40469e61f94a944737c59d206dd1f4c144d795399d6dcf"
         },
         "recall": {
           "integrity": "sha256-c5124db4632664025a16888541b41a042ab65a2ea2e55c91dbf72d01dd4eb67c"
@@ -250,6 +183,9 @@
         "automate-me": {
           "integrity": "sha256-bfe1d6e74f16aa99da2a6cdadd17883b17635deea8b81e0611e11d4551fadc91"
         },
+        "teach": {
+          "integrity": "sha256-3820056cc5d11d5c8c9dc132700c77b302beae53e4eec6d48646a1f861e09297"
+        },
         "arena": {
           "integrity": "sha256-1fa83b73e14c824e47b4d0f778d34b080d31702260e926b6fa9eb44f136a7d50"
         },
@@ -271,6 +207,9 @@
         "unslop": {
           "integrity": "sha256-aa5f3897981c35714c84be065492f321f3e9b00bdbb0286712c17e3b70cf34a4"
         },
+        "tdd": {
+          "integrity": "sha256-5cb44876b687184a55d1e4355a830374ccd5e0e4c361d19e8f5928d3496704b1"
+        },
         "principle-prove-it-works": {
           "integrity": "sha256-34453832d192e14596729bae7e0deb936bb4e5cc01e79bbb475d1e366d92b4a8"
         },
@@ -288,8 +227,8 @@
     },
     "cursor/plugins#path=cursor-team-kit/skills": {
       "requestedRef": "main",
-      "resolvedRef": "4d5593ed7f5d978ab643800443aad3d8c131d289",
-      "resolvedAt": "2026-11-30T07:46:16.145Z",
+      "resolvedRef": "eb55343ae3a4756eb49fee9367d1e870992414b4",
+      "resolvedAt": "2026-12-01T02:48:30.502Z",
       "skills": {
         "control-cli": {
           "integrity": "sha256-3e0e7327e452ed4540e1e3e131b1657eb1dad517f5398b59ad9d80f3b9b7c609"
@@ -308,38 +247,10 @@
       ],
       "skillsPath": "cursor-team-kit/skills"
     },
-    "nanaism/yomiyasu": {
-      "requestedRef": "main",
-      "resolvedRef": "3979c750b5e1fe9892bd47bb354f0fb51d534ff2",
-      "resolvedAt": "2026-11-30T07:46:19.353Z",
-      "skills": {
-        "yomiyasu": {
-          "integrity": "sha256-d76013e02db384b1d59ad28fac843163b4522a880939b5a972f114b424ecadc4"
-        }
-      },
-      "skillSelection": [
-        "yomiyasu"
-      ],
-      "skillsPath": "skills"
-    },
-    "mizchi/explainer": {
-      "requestedRef": "main",
-      "resolvedRef": "752da7c687e767c3efd8ea79f63c5f4f3d76e7b5",
-      "resolvedAt": "2026-11-30T07:46:22.318Z",
-      "skills": {
-        "explainer": {
-          "integrity": "sha256-7beac9b35b841e4124d50943dd4ef89b04e9229cb9139d0213cd2907a933a616"
-        }
-      },
-      "skillSelection": [
-        "explainer"
-      ],
-      "skillsPath": "skills"
-    },
     "ast-grep/agent-skill": {
       "requestedRef": "main",
       "resolvedRef": "0613dc7f82bbfb3b557380b54726b92f73358460",
-      "resolvedAt": "2026-11-30T07:46:25.095Z",
+      "resolvedAt": "2026-12-01T02:48:33.217Z",
       "skills": {
         "ast-grep": {
           "integrity": "sha256-0912907f55fd6be4c6b9cd905622a9688240a30811d2c413bfaab70ce387a224"
@@ -356,11 +267,11 @@
     },
     "pbakaus/impeccable": {
       "requestedRef": "main",
-      "resolvedRef": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
-      "resolvedAt": "2026-11-30T07:46:29.274Z",
+      "resolvedRef": "5b00d74e3b1cf63755ddba87c59fc85b0b6eed43",
+      "resolvedAt": "2026-12-01T02:48:36.621Z",
       "skills": {
         "impeccable": {
-          "integrity": "sha256-84a876a68228ab32da21e4c3c96e52d4c0f2b43e8dce1dae977d6c31f57dd975"
+          "integrity": "sha256-d738d02b107ffc271b89f1a5f3429c254ff3768ee64d984fb6c2b3f78d012cfb"
         }
       },
       "skillSelection": [
@@ -371,7 +282,7 @@
     "herdrdev/herdr": {
       "requestedRef": "master",
       "resolvedRef": "e8d7d9705a7a2c89cef4dd42079379f05685af87",
-      "resolvedAt": "2026-11-30T07:46:33.028Z",
+      "resolvedAt": "2026-12-01T02:48:39.973Z",
       "skills": {
         "herdr": {
           "integrity": "sha256-07c8c14a16855d083c6cfc23b6658a544f751935fb836e1a007dc5f9a28a1ae2"
@@ -385,7 +296,7 @@
     "tonkotsuboy/explainer-video-skill": {
       "requestedRef": "main",
       "resolvedRef": "0d6873e904ef9b3b47ee2a5ae95216efccefd68e",
-      "resolvedAt": "2026-11-30T07:46:35.786Z",
+      "resolvedAt": "2026-12-01T02:48:42.694Z",
       "skills": {
         "explainer-video": {
           "integrity": "sha256-70fa3005ea7939408375a989dcd23fb772df0f48fb43b00b7ef40ad7187e12e2"

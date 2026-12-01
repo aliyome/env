@@ -15,7 +15,7 @@
       "transport": "git",
       "source": "https://github.com/mattpocock/skills",
       "path": "skills/engineering",
-      "skills": ["*"],
+      "skills": ["grill-with-docs", "domain-modeling"],
     },
     // mattpocock/skills/engineering と mattpocock/skills/productivity を同時に定義したい
     // 同時に定義すると rulesync install 時に片方が削除されてしまうのでフォークしたリポジトリを作成してそちらを参照する
@@ -23,7 +23,7 @@
       "transport": "github",
       "source": "mattpocock/skills@main:.",
       "path": "skills/productivity",
-      "skills": ["*"],
+      "skills": ["grill-me", "grilling"],
     },
     {
       "transport": "git",
@@ -36,18 +36,6 @@
       "source": "cursor/plugins",
       "path": "cursor-team-kit/skills",
       "skills": ["deslop", "control-cli", "control-ui"],
-    },
-    {
-      "transport": "git",
-      "source": "https://github.com/nanaism/yomiyasu",
-      "path": "skills",
-      "skills": ["yomiyasu"],
-    },
-    {
-      "transport": "git",
-      "source": "https://github.com/mizchi/explainer",
-      "path": "skills",
-      "skills": ["explainer"],
     },
     {
       "transport": "git",
