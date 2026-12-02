@@ -61,5 +61,11 @@
       "path": "skills",
       "skills": ["explainer-video"],
     },
+    {
+      "transport": "git",
+      "source": "https://github.com/max-sixty/worktrunk",
+      "path": "skills",
+      "skills": ["*"],
+    },
   ],
 }

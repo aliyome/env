@@ -4,7 +4,7 @@
     "mattpocock/skills": {
       "requestedRef": "main",
       "resolvedRef": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "resolvedAt": "2026-12-01T03:34:24.759Z",
+      "resolvedAt": "2026-12-02T06:07:08.280Z",
       "skills": {
         "domain-modeling": {
           "integrity": "sha256-e4c429b46e6e36ab8a2982d6ee773fe419ffbcc3ebfc8fdcf0ca2915ea92dbe8"
@@ -22,7 +22,7 @@
     "mattpocock/skills@main:.": {
       "requestedRef": "main",
       "resolvedRef": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "resolvedAt": "2026-12-01T03:34:24.821Z",
+      "resolvedAt": "2026-12-02T06:07:08.347Z",
       "skills": {
         "grill-me": {
           "integrity": "sha256-5a13e157f85835632b132390a162d234822658b6a544f31cc2578280062bd044"
@@ -39,8 +39,8 @@
     },
     "cursor/plugins#path=pstack/skills": {
       "requestedRef": "main",
-      "resolvedRef": "eb55343ae3a4756eb49fee9367d1e870992414b4",
-      "resolvedAt": "2026-12-01T03:34:33.553Z",
+      "resolvedRef": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+      "resolvedAt": "2026-12-02T06:07:11.809Z",
       "skills": {
         "figure-it-out": {
           "integrity": "sha256-10ed2112e1f502cb1ad1d4ce891b6b2321eb65eab1c51e99fd0409f7e99e2d22"
@@ -227,8 +227,8 @@
     },
     "cursor/plugins#path=cursor-team-kit/skills": {
       "requestedRef": "main",
-      "resolvedRef": "eb55343ae3a4756eb49fee9367d1e870992414b4",
-      "resolvedAt": "2026-12-01T03:34:36.672Z",
+      "resolvedRef": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+      "resolvedAt": "2026-12-02T06:07:13.534Z",
       "skills": {
         "control-cli": {
           "integrity": "sha256-3e0e7327e452ed4540e1e3e131b1657eb1dad517f5398b59ad9d80f3b9b7c609"
@@ -250,7 +250,7 @@
     "ast-grep/agent-skill": {
       "requestedRef": "main",
       "resolvedRef": "0613dc7f82bbfb3b557380b54726b92f73358460",
-      "resolvedAt": "2026-12-01T03:34:45.660Z",
+      "resolvedAt": "2026-12-02T06:07:16.484Z",
       "skills": {
         "ast-grep": {
           "integrity": "sha256-0912907f55fd6be4c6b9cd905622a9688240a30811d2c413bfaab70ce387a224"
@@ -267,11 +267,11 @@
     },
     "pbakaus/impeccable": {
       "requestedRef": "main",
-      "resolvedRef": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
-      "resolvedAt": "2026-12-01T03:34:53.806Z",
+      "resolvedRef": "b5394650b94dbf5e6d03baa8765070bff6aa8d86",
+      "resolvedAt": "2026-12-02T06:07:19.791Z",
       "skills": {
         "impeccable": {
-          "integrity": "sha256-d738d02b107ffc271b89f1a5f3429c254ff3768ee64d984fb6c2b3f78d012cfb"
+          "integrity": "sha256-ffb7e21571f2e2394cf4060571c5cc53dc989bf07d451a7ebe1828fc0631bfc1"
         }
       },
       "skillSelection": [
@@ -282,7 +282,7 @@
     "herdrdev/herdr": {
       "requestedRef": "master",
       "resolvedRef": "e8d7d9705a7a2c89cef4dd42079379f05685af87",
-      "resolvedAt": "2026-12-01T03:34:59.741Z",
+      "resolvedAt": "2026-12-02T06:07:22.834Z",
       "skills": {
         "herdr": {
           "integrity": "sha256-07c8c14a16855d083c6cfc23b6658a544f751935fb836e1a007dc5f9a28a1ae2"
@@ -296,7 +296,7 @@
     "tonkotsuboy/explainer-video-skill": {
       "requestedRef": "main",
       "resolvedRef": "0d6873e904ef9b3b47ee2a5ae95216efccefd68e",
-      "resolvedAt": "2026-12-01T03:35:04.518Z",
+      "resolvedAt": "2026-12-02T06:07:25.589Z",
       "skills": {
         "explainer-video": {
           "integrity": "sha256-70fa3005ea7939408375a989dcd23fb772df0f48fb43b00b7ef40ad7187e12e2"
@@ -304,6 +304,23 @@
       },
       "skillSelection": [
         "explainer-video"
+      ],
+      "skillsPath": "skills"
+    },
+    "max-sixty/worktrunk": {
+      "requestedRef": "main",
+      "resolvedRef": "00913fa6c4f5d61cd2ce577929489514c6728f6b",
+      "resolvedAt": "2026-12-02T06:07:28.912Z",
+      "skills": {
+        "worktrunk": {
+          "integrity": "sha256-41232ed27489f2796b76a330d0d92087a526e57cd0a191897c61d4f05064e726"
+        },
+        "wt-switch-create": {
+          "integrity": "sha256-540ec995a38b39a789d4183d1c87c5ebafde98596653625ee93c30ae875a50ca"
+        }
+      },
+      "skillSelection": [
+        "*"
       ],
       "skillsPath": "skills"
     }
