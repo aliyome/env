@@ -27,6 +27,7 @@ terraform = "latest"
 # "github:pocketbase/pocketbase" = "latest"
 "github:quint-co/quint" = "latest"
 "github:nyosegawa/speech.cpp" = "latest"
+"worktrunk" = "latest"
 
 # packages
 "npm:yarn" = "1.22.22"
