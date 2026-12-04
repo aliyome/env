@@ -67,5 +67,11 @@
       "path": "skills",
       "skills": ["*"],
     },
+    {
+      "transport": "git",
+      "source": "https://github.com/open-knowledge-format/open-knowledge-format",
+      "path": "skills",
+      "skills": ["*"],
+    },
   ],
 }
