@@ -32,12 +32,11 @@ brew "zoxide"
 brew "mise"
 brew "ripgrep"
 brew "sqlite"
-brew "herdr"
 brew "container"
 brew "atuin"
 cask "docker-desktop"
 cask "tailscale-app"
-cask "warp"
+cask "rex-app"
 tap "docker/tap", trusted: true
 cask "docker/tap/sbx", trusted: true
 
