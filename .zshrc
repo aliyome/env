@@ -45,7 +45,15 @@ autoload -Uz compinit
 compinit
 # End of Docker CLI completions
 
+# Worktrunk shell integration
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+
 # Herd ----------------------------------------
+
+# # Herd injected NVM configuration
+# export NVM_DIR="/Users/aliyome/Library/Application Support/Herd/config/nvm"
+# [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+# [[ -f "/Applications/Herd.app/Contents/Resources/config/shell/zshrc.zsh" ]] && builtin source "/Applications/Herd.app/Contents/Resources/config/shell/zshrc.zsh"
 
 # Herd
 export HERD_PHP_83_INI_SCAN_DIR="/Users/aliyome/Library/Application Support/Herd/config/php/83/"
