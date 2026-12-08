@@ -73,6 +73,9 @@ ln -s "$(pwd)/.config/karabiner/karabiner.json" ~/.config/karabiner/karabiner.js
 mkdir -p ~/.config/tinycast
 ln -s "$(pwd)/.config/tinycast/settings.json" ~/.config/tinycast/settings.json
 
+mkdir -p ~/.config/worktrunk
+ln -s "$(pwd)/.config/worktrunk/config.toml" ~/.config/worktrunk/config.toml
+
 mv ~/.zshrc ~/.zshrc.orig
 ln -s "$(pwd)/.zshrc" ~/.zshrc
 
