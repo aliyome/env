@@ -51,12 +51,6 @@
     },
     {
       "transport": "git",
-      "source": "https://github.com/herdrdev/herdr.git",
-      "path": "skills",
-      "skills": ["herdr"],
-    },
-    {
-      "transport": "git",
       "source": "https://github.com/tonkotsuboy/explainer-video-skill.git",
       "path": "skills",
       "skills": ["explainer-video"],
