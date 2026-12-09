@@ -12,6 +12,7 @@
   "appearance": {
     "theme": "system",
     "animations": true,
+    "iconStyle": "system",
     "interfaceSize": "standard",
     "compactMode": false,
     "compactBarCommands": [
@@ -80,6 +81,8 @@
     "webSearch": false,
     "choices": true,
     "expandsReasoning": false,
+    "usageMenuBar": false,
+    "usageAlerts": true,
     "systemPrompt": "",
     "systemPromptEnabled": true,
     "retentionDays": "forever",
@@ -109,6 +112,7 @@
     "scopes": [
       "~"
     ],
+    "includesHiddenFiles": false,
     "ignorePatterns": [],
     "removedDefaultPatterns": [],
     "showInLauncher": false,
@@ -126,7 +130,13 @@
     "showInLauncher": true,
     "folder": null,
     "defaultAction": "paste",
-    "commands": {}
+    "commands": {
+      "search-snippets": {
+        "shortcut": "cmd+[",
+        "alias": null,
+        "showInLauncher": true
+      }
+    }
   },
   "navigation": {
     "enabled": true,
