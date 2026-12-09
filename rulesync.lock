@@ -3,44 +3,52 @@
   "sources": {
     "mattpocock/skills": {
       "requestedRef": "main",
-      "resolvedRef": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
-      "resolvedAt": "2026-12-08T03:06:58.175Z",
+      "resolvedRef": "9169c92c5e536f285f006f878095963b4afc675e",
+      "resolvedAt": "2026-12-09T05:01:12.661Z",
       "skills": {
         "domain-modeling": {
           "integrity": "sha256-577304c25eb114259de33349dc7c7abb0780cde081c85e452864f58796ff91fd"
         },
         "grill-with-docs": {
           "integrity": "sha256-6b1292031c4f38a11309b9dad9be1141c1921c6edf86d1ae6da8b048fa71a349"
+        },
+        "retro": {
+          "integrity": "sha256-ff69052769f3d94bc7b0d5eb430dd4fd4d3aa181c117e72fbd8c762c623da8ea"
         }
       },
       "skillSelection": [
         "domain-modeling",
-        "grill-with-docs"
+        "grill-with-docs",
+        "retro"
       ],
       "skillsPath": "skills/engineering"
     },
     "mattpocock/skills@main:.": {
       "requestedRef": "main",
-      "resolvedRef": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
-      "resolvedAt": "2026-12-08T03:06:58.243Z",
+      "resolvedRef": "9169c92c5e536f285f006f878095963b4afc675e",
+      "resolvedAt": "2026-12-09T05:01:12.733Z",
       "skills": {
         "grill-me": {
           "integrity": "sha256-5a13e157f85835632b132390a162d234822658b6a544f31cc2578280062bd044"
         },
         "grilling": {
           "integrity": "sha256-fa193ae6444ce6ce1ae5e9be66e84eced6ad249a488d20a4b63a9af3cb54da70"
+        },
+        "writing-for-agents": {
+          "integrity": "sha256-0071124a923559493bc8924a90fb87bceb048d31ad2ce785fa4281d7c506bfa7"
         }
       },
       "skillSelection": [
         "grill-me",
-        "grilling"
+        "grilling",
+        "writing-for-agents"
       ],
       "skillsPath": "skills/productivity"
     },
     "cursor/plugins#path=pstack/skills": {
       "requestedRef": "main",
-      "resolvedRef": "ecaecf2a4bcdf75d2e0ebfcd3a20dcdbcb2320a8",
-      "resolvedAt": "2026-12-08T03:07:01.940Z",
+      "resolvedRef": "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb",
+      "resolvedAt": "2026-12-09T05:01:17.872Z",
       "skills": {
         "figure-it-out": {
           "integrity": "sha256-10ed2112e1f502cb1ad1d4ce891b6b2321eb65eab1c51e99fd0409f7e99e2d22"
@@ -230,8 +238,8 @@
     },
     "cursor/plugins#path=cursor-team-kit/skills": {
       "requestedRef": "main",
-      "resolvedRef": "ecaecf2a4bcdf75d2e0ebfcd3a20dcdbcb2320a8",
-      "resolvedAt": "2026-12-08T03:07:03.968Z",
+      "resolvedRef": "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb",
+      "resolvedAt": "2026-12-09T05:01:20.254Z",
       "skills": {
         "control-cli": {
           "integrity": "sha256-3e0e7327e452ed4540e1e3e131b1657eb1dad517f5398b59ad9d80f3b9b7c609"
@@ -253,7 +261,7 @@
     "ast-grep/agent-skill": {
       "requestedRef": "main",
       "resolvedRef": "0613dc7f82bbfb3b557380b54726b92f73358460",
-      "resolvedAt": "2026-12-08T03:07:06.991Z",
+      "resolvedAt": "2026-12-09T05:01:23.885Z",
       "skills": {
         "ast-grep": {
           "integrity": "sha256-0912907f55fd6be4c6b9cd905622a9688240a30811d2c413bfaab70ce387a224"
@@ -270,8 +278,8 @@
     },
     "pbakaus/impeccable": {
       "requestedRef": "main",
-      "resolvedRef": "9a3b10596d595ec7e97064f0d439b7bc4576c366",
-      "resolvedAt": "2026-12-08T03:07:10.677Z",
+      "resolvedRef": "443ce84612fe4592d489b53b0c67b2262888ca21",
+      "resolvedAt": "2026-12-09T05:01:28.467Z",
       "skills": {
         "impeccable": {
           "integrity": "sha256-cf640a850df01bea22433426e1a22279a0521a1be10d31765427ef6887aae0e4"
@@ -285,7 +293,7 @@
     "tonkotsuboy/explainer-video-skill": {
       "requestedRef": "main",
       "resolvedRef": "0d6873e904ef9b3b47ee2a5ae95216efccefd68e",
-      "resolvedAt": "2026-12-08T03:07:13.499Z",
+      "resolvedAt": "2026-12-09T05:01:32.023Z",
       "skills": {
         "explainer-video": {
           "integrity": "sha256-70fa3005ea7939408375a989dcd23fb772df0f48fb43b00b7ef40ad7187e12e2"
@@ -298,11 +306,11 @@
     },
     "max-sixty/worktrunk": {
       "requestedRef": "main",
-      "resolvedRef": "b2768bdda533a4c8ceeb5c57af53dcbc723e8cba",
-      "resolvedAt": "2026-12-08T03:07:16.651Z",
+      "resolvedRef": "d0ca8d121361c3dcf2bb1a925837f712a9a9711b",
+      "resolvedAt": "2026-12-09T05:01:36.191Z",
       "skills": {
         "worktrunk": {
-          "integrity": "sha256-55b6b598bb51562b052600213c4fc1892e62cc16a086b2af31d37a95b8460cb8"
+          "integrity": "sha256-6b385c731fb90740cc480ad05fd8780fe561533edd74130567be72d161fb2cf0"
         },
         "wt-switch-create": {
           "integrity": "sha256-2f0fbf52734e12b89456c29b0386817ca0b0ef449272d7b5390dda45fd7ecd4a"
@@ -316,7 +324,7 @@
     "open-knowledge-format/open-knowledge-format": {
       "requestedRef": "main",
       "resolvedRef": "527e81aff55992be21507e97004286789126f88c",
-      "resolvedAt": "2026-12-08T03:07:19.500Z",
+      "resolvedAt": "2026-12-09T05:01:39.754Z",
       "skills": {
         ".claude-plugin": {
           "integrity": "sha256-c98377a9109f188f6631948d2427236f9fbe41abeed374907d77b5f6212f7d86"
