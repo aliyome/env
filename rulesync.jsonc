@@ -67,5 +67,11 @@
       "path": "skills",
       "skills": ["*"],
     },
+    {
+      "transport": "git",
+      "source": "https://github.com/cloudflare/security-audit-skill",
+      "path": "skills",
+      "skills": ["*"],
+    },
   ],
 }
