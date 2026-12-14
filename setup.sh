@@ -72,6 +72,7 @@ ln -s "$(pwd)/.config/karabiner/karabiner.json" ~/.config/karabiner/karabiner.js
 
 mkdir -p ~/.config/tinycast
 ln -s "$(pwd)/.config/tinycast/settings.json" ~/.config/tinycast/settings.json
+ln -s "$(pwd)/.config/tinycast/snippets" ~/.config/tinycast/snippets
 
 mkdir -p ~/.config/worktrunk
 ln -s "$(pwd)/.config/worktrunk/config.toml" ~/.config/worktrunk/config.toml
@@ -97,6 +98,7 @@ ln -s "$(pwd)/.config/ghostty/config.ghostty" ~/.config/ghostty/config.ghostty
 mkdir -p ~/.config/zed
 ln -s "$(pwd)/.config/zed/settings.json" ~/.config/zed/settings.json
 ln -s "$(pwd)/.config/zed/keymap.json" ~/.config/zed/keymap.json
+
 
 # 各種設定
 echo "min-release-age=1  # 1日" >> ~/.npmrc
