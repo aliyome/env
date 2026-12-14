@@ -10,10 +10,15 @@ Usage: uv run list_speakers.py [base url]
 """
 
 import json
+import os
 import sys
 import urllib.request
 
-BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:10101"
+BASE = (
+    sys.argv[1]
+    if len(sys.argv) > 1
+    else os.environ.get("AIVIS_BASE_URL", "http://127.0.0.1:10101")
+).rstrip("/")
 
 try:
     with urllib.request.urlopen(f"{BASE}/speakers", timeout=10) as r:  # nosec B310

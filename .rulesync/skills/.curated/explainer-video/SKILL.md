@@ -27,7 +27,7 @@ HyperFrames は HTML と GSAP のタイムラインから動画を書き出す�
 node -v                                   # 22 以上
 uv --version
 ffmpeg -version | head -1
-curl -s http://127.0.0.1:10101/version    # AivisSpeech Engine
+curl -s "${AIVIS_BASE_URL:-http://127.0.0.1:10101}/version"    # AivisSpeech Engine
 df -h .                                   # 作業フォルダの空き容量
 ```
 

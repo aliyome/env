@@ -258,24 +258,6 @@
       ],
       "skillsPath": "cursor-team-kit/skills"
     },
-    "ast-grep/agent-skill": {
-      "requestedRef": "main",
-      "resolvedRef": "eeaf83b410a230308f611dccdb8c701c1c667e20",
-      "resolvedAt": "2026-12-14T03:07:02.105Z",
-      "skills": {
-        "ast-grep": {
-          "integrity": "sha256-7fa8be2ec7c8e8dc9cdca48dcb4d44d46652237fd840dc6ce88b581f78ef83b3"
-        },
-        "ast-grep-outline": {
-          "integrity": "sha256-d5017c10d0a74f51b79896086283378ac4fbedd5272415fefdb6af08ba4a6e05"
-        }
-      },
-      "skillSelection": [
-        "ast-grep",
-        "ast-grep-outline"
-      ],
-      "skillsPath": "ast-grep/skills"
-    },
     "pbakaus/impeccable": {
       "requestedRef": "main",
       "resolvedRef": "e009f2ec23b43ddc9ff975ec7cdf15aa17f904f4",
@@ -289,20 +271,6 @@
         "impeccable"
       ],
       "skillsPath": ".agents/skills"
-    },
-    "tonkotsuboy/explainer-video-skill": {
-      "requestedRef": "main",
-      "resolvedRef": "0d6873e904ef9b3b47ee2a5ae95216efccefd68e",
-      "resolvedAt": "2026-12-14T03:07:08.285Z",
-      "skills": {
-        "explainer-video": {
-          "integrity": "sha256-70fa3005ea7939408375a989dcd23fb772df0f48fb43b00b7ef40ad7187e12e2"
-        }
-      },
-      "skillSelection": [
-        "explainer-video"
-      ],
-      "skillsPath": "skills"
     },
     "max-sixty/worktrunk": {
       "requestedRef": "main",
@@ -355,6 +323,38 @@
       },
       "skillSelection": [
         "*"
+      ],
+      "skillsPath": "skills"
+    },
+    "ast-grep/agent-skill": {
+      "requestedRef": "main",
+      "resolvedRef": "eeaf83b410a230308f611dccdb8c701c1c667e20",
+      "resolvedAt": "2026-12-14T06:31:04.234Z",
+      "skills": {
+        "ast-grep": {
+          "integrity": "sha256-7fa8be2ec7c8e8dc9cdca48dcb4d44d46652237fd840dc6ce88b581f78ef83b3"
+        },
+        "ast-grep-outline": {
+          "integrity": "sha256-d5017c10d0a74f51b79896086283378ac4fbedd5272415fefdb6af08ba4a6e05"
+        }
+      },
+      "skillSelection": [
+        "ast-grep",
+        "ast-grep-outline"
+      ],
+      "skillsPath": "ast-grep/skills"
+    },
+    "aliyome/explainer-video-skill": {
+      "requestedRef": "main",
+      "resolvedRef": "ee92e0a9cc70c213e05107c5c57b2b0134805a82",
+      "resolvedAt": "2026-12-14T06:31:06.919Z",
+      "skills": {
+        "explainer-video": {
+          "integrity": "sha256-9ccd220e2b76ea3bf158b442bb403d73e0424bfdb5665df13be014b86f5ae084"
+        }
+      },
+      "skillSelection": [
+        "explainer-video"
       ],
       "skillsPath": "skills"
     }

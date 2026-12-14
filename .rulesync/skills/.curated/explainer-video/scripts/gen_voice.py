@@ -14,6 +14,7 @@ Usage: uv run gen_voice.py [script.json] [timeline.json] [voice dir]
 
 import hashlib
 import json
+import os
 import re
 import struct
 import sys
@@ -24,7 +25,7 @@ from pathlib import Path
 
 from yomi import compile_readings
 
-BASE = "http://127.0.0.1:10101"
+BASE = os.environ.get("AIVIS_BASE_URL", "http://127.0.0.1:10101").rstrip("/")
 FPS, GAP, HEAD, TAIL = 30, 9, 15, 24  # frames: pause after a sentence, scene head, scene tail
 SCENE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")  # same rule as build_video.py; ids become folder names
 DEFAULTS = ["script.json", "timeline.json", "assets/voice"]
