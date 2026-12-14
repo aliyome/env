@@ -15,8 +15,6 @@ run = [
     "rulesync generate --targets antigravity-cli --features rules",
     # ~/.dsh のみで利用するスキルを ~/.dsh/skills にコピーする
     "mkdir -p ~/.dsh/skills",
-    # git で差分が出ないようにフォルダ名をもとに戻す
-    "mv .rulesync/skills/.curated/ast-grep-outline .rulesync/skills/.curated/outline",
     # pstack でハーネスごとにモデルの参照箇所を書き換える
     "sed -i '' -E 's@(~/.cursor/rules/)?pstack-models\\.mdc@~/.gemini/antigravity-cli/skills/pstack-mod-agy/SKILL.md@g' ~/.gemini/antigravity-cli/skills/*/SKILL.md",
     "sed -i '' -E 's@(~/.cursor/rules/)?pstack-models\\.mdc@~/.agents/skills/pstack-mod-opencode/SKILL.md@g' ~/.agents/skills/*/SKILL.md",
