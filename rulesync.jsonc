@@ -51,7 +51,7 @@
     },
     {
       "transport": "git",
-      "source": "https://github.com/tonkotsuboy/explainer-video-skill.git",
+      "source": "https://github.com/aliyome/explainer-video-skill.git",
       "path": "skills",
       "skills": ["explainer-video"],
     },
