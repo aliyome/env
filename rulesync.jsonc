@@ -41,7 +41,7 @@
       "transport": "git",
       "source": "https://github.com/ast-grep/agent-skill",
       "path": "ast-grep/skills",
-      "skills": ["ast-grep", "outline"],
+      "skills": ["ast-grep", "ast-grep-outline"],
     },
     {
       "transport": "git",
