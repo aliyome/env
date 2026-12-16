@@ -169,7 +169,7 @@
       "bottom-left-quarter": null,
       "bottom-right-quarter": null,
       "first-three-fourths": null,
-      "last-three-fourths": null,
+      "last-three-fourths": "option+cmd+down",
       "first-third": "option+shift+left",
       "center-third": "option+shift+up",
       "last-third": "option+shift+right",
