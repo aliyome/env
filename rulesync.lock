@@ -3,8 +3,8 @@
   "sources": {
     "mattpocock/skills": {
       "requestedRef": "main",
-      "resolvedRef": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
-      "resolvedAt": "2026-12-14T03:06:53.989Z",
+      "resolvedRef": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "resolvedAt": "2026-12-21T05:35:01.276Z",
       "skills": {
         "domain-modeling": {
           "integrity": "sha256-577304c25eb114259de33349dc7c7abb0780cde081c85e452864f58796ff91fd"
@@ -25,8 +25,8 @@
     },
     "mattpocock/skills@main:.": {
       "requestedRef": "main",
-      "resolvedRef": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
-      "resolvedAt": "2026-12-14T03:06:54.064Z",
+      "resolvedRef": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "resolvedAt": "2026-12-21T05:35:01.331Z",
       "skills": {
         "grill-me": {
           "integrity": "sha256-5a13e157f85835632b132390a162d234822658b6a544f31cc2578280062bd044"
@@ -47,8 +47,8 @@
     },
     "cursor/plugins#path=pstack/skills": {
       "requestedRef": "main",
-      "resolvedRef": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
-      "resolvedAt": "2026-12-14T03:06:57.575Z",
+      "resolvedRef": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+      "resolvedAt": "2026-12-21T05:35:04.440Z",
       "skills": {
         "figure-it-out": {
           "integrity": "sha256-10ed2112e1f502cb1ad1d4ce891b6b2321eb65eab1c51e99fd0409f7e99e2d22"
@@ -238,8 +238,8 @@
     },
     "cursor/plugins#path=cursor-team-kit/skills": {
       "requestedRef": "main",
-      "resolvedRef": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
-      "resolvedAt": "2026-12-14T03:06:59.147Z",
+      "resolvedRef": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+      "resolvedAt": "2026-12-21T05:35:06.394Z",
       "skills": {
         "control-cli": {
           "integrity": "sha256-3e0e7327e452ed4540e1e3e131b1657eb1dad517f5398b59ad9d80f3b9b7c609"
@@ -258,13 +258,31 @@
       ],
       "skillsPath": "cursor-team-kit/skills"
     },
+    "ast-grep/agent-skill": {
+      "requestedRef": "main",
+      "resolvedRef": "eeaf83b410a230308f611dccdb8c701c1c667e20",
+      "resolvedAt": "2026-12-21T05:35:08.878Z",
+      "skills": {
+        "ast-grep": {
+          "integrity": "sha256-7fa8be2ec7c8e8dc9cdca48dcb4d44d46652237fd840dc6ce88b581f78ef83b3"
+        },
+        "ast-grep-outline": {
+          "integrity": "sha256-d5017c10d0a74f51b79896086283378ac4fbedd5272415fefdb6af08ba4a6e05"
+        }
+      },
+      "skillSelection": [
+        "ast-grep",
+        "ast-grep-outline"
+      ],
+      "skillsPath": "ast-grep/skills"
+    },
     "pbakaus/impeccable": {
       "requestedRef": "main",
-      "resolvedRef": "e009f2ec23b43ddc9ff975ec7cdf15aa17f904f4",
-      "resolvedAt": "2026-12-14T03:07:05.511Z",
+      "resolvedRef": "ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f",
+      "resolvedAt": "2026-12-21T05:35:11.842Z",
       "skills": {
         "impeccable": {
-          "integrity": "sha256-ed3ee2e1c2b9201243baabd152cab31bd15ad518b120e1e0ad20573c846ebdb8"
+          "integrity": "sha256-84c7b97ad6962d0f917dfbedebf4b20e9572bc1b47d4f96b7afe74ceb0f1392e"
         }
       },
       "skillSelection": [
@@ -272,13 +290,27 @@
       ],
       "skillsPath": ".agents/skills"
     },
+    "aliyome/explainer-video-skill": {
+      "requestedRef": "main",
+      "resolvedRef": "ee92e0a9cc70c213e05107c5c57b2b0134805a82",
+      "resolvedAt": "2026-12-21T05:35:14.255Z",
+      "skills": {
+        "explainer-video": {
+          "integrity": "sha256-9ccd220e2b76ea3bf158b442bb403d73e0424bfdb5665df13be014b86f5ae084"
+        }
+      },
+      "skillSelection": [
+        "explainer-video"
+      ],
+      "skillsPath": "skills"
+    },
     "max-sixty/worktrunk": {
       "requestedRef": "main",
-      "resolvedRef": "00436cba41cdc1a48c956ba27000f2f64966b082",
-      "resolvedAt": "2026-12-14T03:07:11.517Z",
+      "resolvedRef": "dd29b01b732721a326f78c0ebc5e77ede8c280bc",
+      "resolvedAt": "2026-12-21T05:35:17.048Z",
       "skills": {
         "worktrunk": {
-          "integrity": "sha256-dcfbf1244bb57ac39ba4d5ce6e44b81f4c08a25166a6ee0daac14d18f13a137f"
+          "integrity": "sha256-b8484b66941b943e38b3603b1f7996b72e5908719bc9f34cc401b4623d65401c"
         },
         "wt-switch-create": {
           "integrity": "sha256-02898724e9ef10153bc221983b4550764bcfe9ad68305b3134cbf10f75da5a94"
@@ -292,7 +324,7 @@
     "open-knowledge-format/open-knowledge-format": {
       "requestedRef": "main",
       "resolvedRef": "dfef2d1572aba0f9a1b7d305f6cf02836b62cce1",
-      "resolvedAt": "2026-12-14T03:07:14.294Z",
+      "resolvedAt": "2026-12-21T05:35:19.695Z",
       "skills": {
         ".claude-plugin": {
           "integrity": "sha256-c98377a9109f188f6631948d2427236f9fbe41abeed374907d77b5f6212f7d86"
@@ -314,47 +346,15 @@
     },
     "cloudflare/security-audit-skill": {
       "requestedRef": "main",
-      "resolvedRef": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
-      "resolvedAt": "2026-12-14T03:07:17.407Z",
+      "resolvedRef": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "resolvedAt": "2026-12-21T05:35:22.467Z",
       "skills": {
         "security-audit": {
-          "integrity": "sha256-39491a15cb4a668dbe8e872607393c0ea03d9b16d2abe2bef0caa55781fd8ea6"
+          "integrity": "sha256-bcbbc2f4c650136513e36035e18899eec30f45d0432e26cf32e4acacbc6accf9"
         }
       },
       "skillSelection": [
         "*"
-      ],
-      "skillsPath": "skills"
-    },
-    "ast-grep/agent-skill": {
-      "requestedRef": "main",
-      "resolvedRef": "eeaf83b410a230308f611dccdb8c701c1c667e20",
-      "resolvedAt": "2026-12-14T06:31:04.234Z",
-      "skills": {
-        "ast-grep": {
-          "integrity": "sha256-7fa8be2ec7c8e8dc9cdca48dcb4d44d46652237fd840dc6ce88b581f78ef83b3"
-        },
-        "ast-grep-outline": {
-          "integrity": "sha256-d5017c10d0a74f51b79896086283378ac4fbedd5272415fefdb6af08ba4a6e05"
-        }
-      },
-      "skillSelection": [
-        "ast-grep",
-        "ast-grep-outline"
-      ],
-      "skillsPath": "ast-grep/skills"
-    },
-    "aliyome/explainer-video-skill": {
-      "requestedRef": "main",
-      "resolvedRef": "ee92e0a9cc70c213e05107c5c57b2b0134805a82",
-      "resolvedAt": "2026-12-14T06:31:06.919Z",
-      "skills": {
-        "explainer-video": {
-          "integrity": "sha256-9ccd220e2b76ea3bf158b442bb403d73e0424bfdb5665df13be014b86f5ae084"
-        }
-      },
-      "skillSelection": [
-        "explainer-video"
       ],
       "skillsPath": "skills"
     }
