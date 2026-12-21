@@ -24,10 +24,11 @@ terraform = "latest"
 "biome" = "latest"
 "playwright" = "latest"
 "pi" = "latest"
+"worktrunk" = "latest"
 # "github:pocketbase/pocketbase" = "latest"
 "github:quint-co/quint" = "latest"
 "github:nyosegawa/speech.cpp" = "latest"
-"worktrunk" = "latest"
+"github:nyosegawa/irodori-cpu" = "latest"
 
 # packages
 "npm:yarn" = "1.22.22"
