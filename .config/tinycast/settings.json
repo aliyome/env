@@ -194,8 +194,8 @@
       "move-to-right-edge": null,
       "move-to-top-edge": null,
       "move-to-bottom-edge": null,
-      "next-display": "option+page-down",
-      "previous-display": "option+page-up",
+      "next-display": "ctrl+cmd+l",
+      "previous-display": "ctrl+cmd+h",
       "toggle-fullscreen": null,
       "previous-space": null,
       "next-space": null
@@ -217,6 +217,7 @@
     "commands": {}
   },
   "emoji": {
+    "enabled": true,
     "skinTone": "none",
     "gridColumns": 8,
     "commands": {}
