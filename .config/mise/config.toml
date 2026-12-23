@@ -25,6 +25,7 @@ terraform = "latest"
 "playwright" = "latest"
 "pi" = "latest"
 "worktrunk" = "latest"
+"github:anomalyco/blood" = { version = "latest", minimum_release_age = "0d" }
 # "github:pocketbase/pocketbase" = "latest"
 "github:quint-co/quint" = "latest"
 "github:nyosegawa/speech.cpp" = "latest"
