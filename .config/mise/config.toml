@@ -35,7 +35,7 @@ terraform = "latest"
 "npm:serve" = "latest"
 
 # just for me
-"github:aliyome/runboard" = { version = "runboard-v0.3.0", prerelease = true, minimum_release_age = "0d" }
+"github:aliyome/runboard" = { version = "latest", prerelease = true, minimum_release_age = "0d" }
 
 [settings]
 lockfile = true
