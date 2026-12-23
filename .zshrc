@@ -36,6 +36,9 @@ setopt prompt_subst
 PROMPT='%n@%m %~ ${vcs_info_msg_0_}%# '
 zstyle ':vcs_info:git:*' formats '(%b)'
 
+# Git の日本語化を無効化する
+export GIT_TEXTDOMAINDIR=/dev/null
+
 # bun completions
 [ -s "/Users/aliyome/.bun/_bun" ] && source "/Users/aliyome/.bun/_bun"
 
