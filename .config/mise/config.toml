@@ -34,6 +34,9 @@ terraform = "latest"
 "npm:yarn" = "1.22.22"
 "npm:serve" = "latest"
 
+# just for me
+"github:aliyome/runboard" = { version = "latest", minimum_release_age = "0d" }
+
 [settings]
 lockfile = true
 pipx.uvx = true
