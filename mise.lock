@@ -3,12 +3,12 @@
 lockfile_version = 5
 
 [[tools."github:dyoshikawa/rulesync"]]
-version = "52.0.0"
+version = "53.1.0"
 backend = "github:dyoshikawa/rulesync"
 specifiers = ["latest"]
 
 [tools."github:dyoshikawa/rulesync"."platforms.macos-arm64"]
-checksum = "sha256:2bde17623f8c7a81396b7dfe7a4ef14093ee98bb12f15d22515c23eef0c39b74"
-url = "https://github.com/dyoshikawa/rulesync/releases/download/v52.0.0/rulesync-darwin-arm64"
-url_api = "https://api.github.com/repos/dyoshikawa/rulesync/releases/assets/907490884"
+checksum = "sha256:99190a3be725eaa82764bb37566ebc5cb5921dc9dc2cdb2626f04e4c5ea59e50"
+url = "https://github.com/dyoshikawa/rulesync/releases/download/v53.1.0/rulesync-darwin-arm64"
+url_api = "https://api.github.com/repos/dyoshikawa/rulesync/releases/assets/922986239"
 provenance = "github-attestations"

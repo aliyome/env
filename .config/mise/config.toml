@@ -6,6 +6,7 @@ bun = "latest"
 node = "lts"
 rust = "latest"
 python = "latest"
+java = "temurin"
 # あまり利用していないのでコメントアウトする
 # 必要になったらば、コメントアウトを外してインストールする。
 # deno = "latest"
