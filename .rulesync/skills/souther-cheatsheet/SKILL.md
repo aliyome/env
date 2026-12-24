@@ -49,13 +49,13 @@ import List ( map, filter )
 
 // ============================================================================
 // 2. data（型定義）と invariant（不変条件）
-//    - すべてイミュータブル。null なし（欠損は ? か Sum のケースで表す）
-//    - 日本語などの Unicode 識別子もそのまま使える（$ はコンパイラ予約、_ 開始不可）
-//    - invariant は構築時（内部は abort、Decoder 境界では Raoh Result 失敗）に検証
+//    - すべてイミュータブル。null なし（欠損は ? か Sum ケースで表す）
+//    - Unicode 識別子可（$ はコンパイラ予約、`_` 開始の識別子は禁止: E2306）
+//    - invariant 違反：内部構築は abort、Decoder 境界では Raoh Result 失敗
 // ============================================================================
 
-// --- 2.1 Unit data（フィールドなし。ボディ `{}` を書いてはいけない: E1008） ---
-data CashPayment   // コメント等を付けたい場合の明示宣言（通常は Sum/出力で自動導入）
+// --- 2.1 Unit data（フィールドなし。`{}` ボディは禁止: E1008） ---
+data CashPayment   // コメントを付けたい場合のみ明示（通常は Sum/出力で自動導入）
 data InsufficientStock
 data InvalidTimestamp
 
@@ -84,17 +84,16 @@ data StockMap = Map<Sku, Int>
 // 宣言順で順序比較 (<, <=, >, >=) が可能、JSON では裸の文字列、Map キーにもなる
 data Stage = Drafting | Reviewing | Closed
 
-// ネストした Sum（外部表現・match 網羅性ともリーフへ畳み込まれる）
-// まだ宣言していない Unit ケースはここで自動導入される
+// ネスト Sum（外部表現・match 網羅性ともリーフへ畳み込まれる）
+// ※フィールドを持つケースは必ず別 `data` で宣言する（インラインレコード不可）
 data DirectPayment = BankTransfer | ConvenienceStore
 data PaymentMethod = CardPayment | CashPayment | DirectPayment
 
 // --- 2.4 Product data（AND）・スプレッド（...）・Optional（?）・時刻型 ---
-// 慣習：複数行の data 定義では先頭カンマ
 data BaseOrder =
     { id: Sku
     , amount: Amount
-    , note: String?           // Option<String> の糖衣。? はフィールドにのみ書ける
+    , note: String?           // Option<String> の糖衣。? は data フィールド専用
     , orderedOn: Date         // ローカル日付（ゾーンなし）
     , openAt: Time            // 秒精度の時刻（ミリ秒以下なし）
     , createdAt: DateTime     // 秒精度のローカル日時
@@ -106,8 +105,8 @@ data BaseOrder =
 
 // フィールド合成（継承ではない。フィールドと invariant をフラットに取り込む）
 data DraftOrder =
-    { ...BaseOrder
-    , discountRate: Rate
+    { ...BaseOrder            // 定義側の ... は同名フィールド上書き不可（衝突は E1004）
+    , discountRate: Rate      // ※値構築側の `T { ...x, f = v }` は上書き可
     }
 
 data SubmittedOrder =
@@ -196,12 +195,12 @@ let calcQuota (total: Amount, unit: Amount, rate: Rate): (Int, Decimal) = {
     (whole + half, scaled)
 }
 
-// 値パイプ |>（左辺が右辺の最後の引数に入る）・ゲッターブロック `.field`・束縛パターン
+// 値パイプ |>（左辺が右辺の最後の引数に入る）・ゲッター `.field`・束縛パターン
 let summarizeOrders (orders: List<Order>): (Int, List<String>) = {
-    let emptyTags: List<String> = []                    // 空コレクションは型注釈や文脈で型決定
+    let emptyTags: List<String> = []                    // 空コレクションは型注釈か文脈で確定
     let total =
         orders
-            |> map(.amount)                             // (o) -> o.amount の糖衣（Sum 共有フィールド）
+            |> map(.amount)                             // (o) -> o.amount の糖衣
             |> map(.value)
             |> List.sum
     let ids =
@@ -226,7 +225,7 @@ let formatNote (o: DraftOrder): String =
 // --- 3.3 全域再帰ヘルパー（戻り値型必須。サイズ変化解析で停止性を自動証明） ---
 let orgDepth (m: OrgMember): Int =
     match m.manager with
-        | Some boss -> 1 + orgDepth(boss)               // Some は位置束縛（as は使えない）
+        | Some boss -> 1 + orgDepth(boss)               // Some は名前束縛のみ（as / Some _ 不可）
         | None      -> 1
 
 let categoryCount (c: Category): Int =
@@ -261,8 +260,8 @@ behavior validateDraft : (
 
 // 実装 let：型は behavior から継承。depends on の依存が宣言順で末尾引数に付く
 let validateDraft (rawCode, draft, now) = {
-    // 構築試行（... as x else）：不変条件が偽なら abort せず業務分岐へ
-    // 名前付き節を個別にハンドリング（Sku には無名節もあるため `| _` が必須: E2016）
+    // 構築試行（... as x else）：不変条件違反を abort ではなく業務分岐にする
+    // 名前付き節を個別分岐（Sku に無名節があるため `| _` が必須: E2016）
     guard Sku(rawCode) as validSku else
         | nonEmpty -> OrderRejected { reason = "empty sku" }
         | pattern  -> OrderRejected { reason = "bad sku format" }
@@ -271,11 +270,11 @@ let validateDraft (rawCode, draft, now) = {
     // 通常の guard（if ... then <後続> else <離脱値> の糖衣）
     guard draft.stage < Closed else OrderRejected { reason = "already closed" }
 
-    // レコードスプレッド構築（余剰フィールド discountRate は無視、id を上書き）
+    // 値構築の spread：余剰フィールド discountRate は無視され、id は上書きされる
     SubmittedOrder { ...draft, id = validSku, submittedAt = now() }
 }
 
-// --- 4.3 2段目ステージ用 behavior（1引数・ユニットケースは constructs に書かない: E1026） ---
+// --- 4.3 2段目ステージ用 behavior（1引数・Unit ケースは constructs に書かない: E1026） ---
 behavior confirmOrder : (order: SubmittedOrder) -> ConfirmedOrder | InsufficientStock | InvalidTimestamp
     depends on now, checkInventory
     constructs ConfirmedOrder
@@ -283,7 +282,7 @@ behavior confirmOrder : (order: SubmittedOrder) -> ConfirmedOrder | Insufficient
 let confirmOrder (order, now, checkInventory) = {
     match checkInventory(order.id) with
         | InsufficientStock -> InsufficientStock
-        | Int as qty -> {
+        | Int as qty -> {                               // match アーム内で let/guard を使うには { } 必須
             guard qty >= 1 else InsufficientStock
             let ts = now()
             // この guard により ConfirmedOrder の invariant (submittedAt <= confirmedAt) が静的放電される
@@ -292,7 +291,7 @@ let confirmOrder (order, now, checkInventory) = {
         }
 }
 
-// --- 4.4 match 各種・ガード内包表記・Date 演算・unreachable の例 ---
+// --- 4.4 match 各種・ガード内包表記・Date 演算・unreachable ---
 behavior inspectOrder : (order: Order, method: PaymentMethod) -> List<String>
 
 let inspectOrder (order, method) = {
@@ -308,23 +307,21 @@ let inspectOrder (order, method) = {
                     | CardPayment   -> "card"
                     | CashPayment   -> unreachable "submitted orders do not use cash"
 
-    // ガード内包表記 `[要素 | 条件]` と `++` 連結（仕様 DSL の箇条書き対応）
+    // ガード内包表記 `[要素 | 条件]` と `++` 連結
     let flags =
            [ "high-value" | order.amount >= 10000 ]
         ++ [ "future"     | Date.daysBetween(Date("2026-01-01"), order.orderedOn) > 0 ]
         ++ [ stateLabel ]
 
-    // タプル分解とワイルドカード `_`
-    let (total, _) = summarizeOrders([order])
+    let (total, _) = summarizeOrders([order])           // タプル分解の破棄は `_` 可
     let nextMonth = Date.addMonths(1, order.orderedOn)
-    let dateCheck =
+    let dateCheck =                                     // `_dateCheck` のように `_` 開始は不可 (E2306)
         match Date.fromParts(Date.year(nextMonth), Date.month(nextMonth), 1) with
             | Date as d -> Date.daysBetween(order.orderedOn, d)
             | NotADate  -> 0
 
-    // ローカル関数束縛（同一スコープ内の呼び出しから型推論）
     let bump = makeAdder(1)
-    if isPositive(bump(total)) then flags else []
+    if isPositive(bump(total)) && dateCheck >= 0 then flags else []
 }
 
 // --- 4.5 順次合成 >->（Railway 型ルーティング） ---
@@ -375,8 +372,69 @@ example processOrder
     // ※答え未記入の行は `-> <?>` と書ける（--generate が生成する形式。残ると E1934 警告）
 ```
 
-## CLI
+## チートシートに書きにくい「禁止事項・境界ルール」クイックリファレンス
 
-- `souther --help` を実行してコマンド一覧を確認してください。
-- `souther-ex --help` を実行してコマンド一覧を確認してください。
-- `souther examples` は出力が冗長で分かりづらくトークン効率も悪いので必ず `souther-ex` を併用してください。
+| カテゴリ | 禁止 / 制約ルール |
+| --- | --- |
+| **意図的に存在しない機能** | `null`、例外 (`throw`/`catch`)、ミュータブル状態、継承、構造的交差型 (`A & B`)、ユーザー定義ジェネリクス、型クラス、非同期/スレッド、任意 Java API 呼び出し、`/* ... */` ブロックコメント、複数行文字列リテラル |
+| **境界に出せない型** (`data` フィールド / `behavior` 入出力) | タプル `(A, B)`、関数型 `(A) -> B`、`Rational`、二重 Optional、`Option` の behavior 入出力直置き、言語組み込み失敗ケース (`DivisionByZero` / `NotANumber` / `NotADate` / `NotATime` / `RoundingMode`)、入力位置の無名ユニオン (`A | B`) |
+| **`?` と `Option` の罠** | `?` は `data` フィールドのみ（`List<T?>` は禁止で `List<Option<T>>`）。`Some(...)` は構築に使えず `?` フィールドに素の値を書く。`None` も `?` フィールド専用 |
+| **spread (...)** | `data` 定義では同名フィールドの上書き不可（E1004）。値構築 `T { ...x, f = v }` は上書き可 |
+| **`constructs`** | Unit data は書けない（E1026）。`let` ありは省略可だが書くと本体＋ヘルパーと完全一致強制（E1002/E1006）。Java 注入（`let` なし）はフィールド持ち生成に必須かつ対象型の公開必須（E1305） |
+| **データ vs 値の衝突** | 同一モジュール内で `data` と `let`（または `behavior`）に同じ名前は付けられない（E1012）。`data` や `module` に標準ライブラリ修飾子名 (`List`, `Map` 等) や `souther.*` は使えない |
+| **不変条件違反の行き先** | **Decoder 境界**: Raoh の `Result` 失敗（`Issues` 蓄積）。**ドメイン内部**: `ConstraintViolation` で abort（キャッチ不可、`?` やユニオンに現れない） |
+| **Java 相互運用（非対称）** | Java → Souther は OK（レコード、`sealed interface`、`Type.$Codec.decoder()/jsonDecoder()/recordDecoder()/encoder()`、`pkg.$Behavior.Name.of()/bind(...)`）。Souther → 任意 Java は禁止（`let` なし `behavior` の抽象基底クラスを Java 側で `extends` して注入） |
+
+## `example` を短く保つ書き方
+
+### 代表 fixture ＋ `...` spread 差分を使う
+
+各 `example` 行で全フィールドを書き直すと保守不能になる。正常系の代表値をトップレベル値（引数なし `let`）として定義し、各行は「何を変えたか」だけを書く。
+
+```souther
+// 代表 fixture（参照元 behavior の constructs には含まれない）
+let baseDraft = DraftOrder {
+    id = Sku("AB-001"), amount = Amount(1000), note = None, ...
+}
+
+example validateDraft
+    | "ceiling on"  : ("AB-001", DraftOrder { ...baseDraft, amount = Amount(100000) })
+        with now = DateTime("2026-07-25T10:00") -> SubmittedOrder
+    | "ceiling off" : ("AB-001", DraftOrder { ...baseDraft, amount = Amount(100001) })
+        with now = DateTime("2026-07-25T10:00") -> OrderRejected
+```
+
+* 期待値がケース種別だけで十分なら型名のみ（`-> SubmittedOrder`）、値まで固定したい行だけ構築式（`-> OrderRejected { reason = "..." }`）を使う。
+
+## CLI ワークフロー
+
+### 基本ループ
+
+1. **モデルと最小の正常系を書く**: 型・`invariant`・`behavior` と代表 fixture を用意する。
+2. **穴を一覧化する**: `souther-ex --generate` を実行し、未充足の義務（境界 ON/OFF/IN/OUT・分岐・判定・書き換え）に対する候補行（`-> <?>`）を確認する。
+3. **fixture ＋ spread で短く埋める**: `--generate` の出力を丸貼りせず、必要な差分だけ `T { ...base, ... }` に書き直し、`<?>` を期待結果で確定させる（`<?>` が残ると E1934）。
+4. **充足を検証する**: `souther-ex --compact` で差分と抜けを素早く確認し、仕上げに `souther examples --strict`（または `souther compile --adequacy all --warnings error`）を通す。
+
+### コマンド実行の注意点
+
+```bash
+# コマンド一覧の確認
+souther --help
+souther-ex --help
+
+# examples for で分離した場合、自動探索されないためモデルと両方を渡す
+souther compile model.sou model.examples.sou
+souther-ex model.sou model.examples.sou
+
+# 対象を絞って回す（指定した名前が存在しないとエラーになる）
+souther-ex --module example.order --behavior validateDraft model.sou model.examples.sou
+
+# 未充足義務の候補行を生成（期待値は <?> で出力される）
+souther-ex --generate model.sou model.examples.sou
+
+# ゲート検証（出力内容は通常と同じで終了コードのみ変わる）
+souther-ex --strict model.sou model.examples.sou
+
+# コンパイルと同時に全測定＋警告をエラー扱い（--strict と同一のゲート条件）
+souther compile --adequacy all --warnings error model.sou model.examples.sou
+```
