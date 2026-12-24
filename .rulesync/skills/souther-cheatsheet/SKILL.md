@@ -374,3 +374,9 @@ example processOrder
         -> OrderRejected
     // ※答え未記入の行は `-> <?>` と書ける（--generate が生成する形式。残ると E1934 警告）
 ```
+
+## CLI
+
+- `souther --help` を実行してコマンド一覧を確認してください。
+- `souther-ex --help` を実行してコマンド一覧を確認してください。
+- `souther examples` は出力が冗長で分かりづらくトークン効率も悪いので必ず `souther-ex` を併用してください。
