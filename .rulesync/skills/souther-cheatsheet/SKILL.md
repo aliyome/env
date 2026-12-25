@@ -335,6 +335,7 @@ behavior processOrder = validateDraft >-> confirmOrder
 // 5. fake と example（コンパイル時検証テスト・十分性測定の対象）
 //    - 実行時クラスは生成されない。壊れた例はコンパイルエラー (E1905)
 //    - 別ファイルに分離する場合は先頭に `examples for example.cheatsheet` と書く
+//    - 可読性と保守性のため、 fixture, fake, examples 専用の let は `.example.sou` に分離する
 // ============================================================================
 
 // 関数依存のスタブテーブル（先頭一致。`_` はデフォルト行）
@@ -413,7 +414,7 @@ example validateDraft
 1. **モデルと最小の正常系を書く**: 型・`invariant`・`behavior` と代表 fixture を用意する。
 2. **穴を一覧化する**: `souther-ex --generate` を実行し、未充足の義務（境界 ON/OFF/IN/OUT・分岐・判定・書き換え）に対する候補行（`-> <?>`）を確認する。
 3. **fixture ＋ spread で短く埋める**: `--generate` の出力を丸貼りせず、必要な差分だけ `T { ...base, ... }` に書き直し、`<?>` を期待結果で確定させる（`<?>` が残ると E1934）。
-4. **充足を検証する**: `souther-ex --compact` で差分と抜けを素早く確認し、仕上げに `souther examples --strict`（または `souther compile --adequacy all --warnings error`）を通す。
+4. **充足を検証する**: `souther-ex --compact` で差分と抜けを確認する。完了判定は `souther-ex --compact` が `adequate (0 gaps)` を返すこと。
 
 ### コマンド実行の注意点
 
@@ -422,8 +423,11 @@ example validateDraft
 souther --help
 souther-ex --help
 
+# stdlib の関数名・引数順・戻り型を確認する
+souther api <Module>
+souther api --search <term>
+
 # examples for で分離した場合、自動探索されないためモデルと両方を渡す
-souther compile model.sou model.examples.sou
 souther-ex model.sou model.examples.sou
 
 # 対象を絞って回す（指定した名前が存在しないとエラーになる）
@@ -431,10 +435,4 @@ souther-ex --module example.order --behavior validateDraft model.sou model.examp
 
 # 未充足義務の候補行を生成（期待値は <?> で出力される）
 souther-ex --generate model.sou model.examples.sou
-
-# ゲート検証（出力内容は通常と同じで終了コードのみ変わる）
-souther-ex --strict model.sou model.examples.sou
-
-# コンパイルと同時に全測定＋警告をエラー扱い（--strict と同一のゲート条件）
-souther compile --adequacy all --warnings error model.sou model.examples.sou
 ```
