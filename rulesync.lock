@@ -357,6 +357,20 @@
         "*"
       ],
       "skillsPath": "skills"
+    },
+    "quint-co/quint": {
+      "requestedRef": "main",
+      "resolvedRef": "2cc1e378af2d6099e952de647182488c54e7d4be",
+      "resolvedAt": "2026-12-25T13:48:48.188Z",
+      "skills": {
+        "quint": {
+          "integrity": "sha256-7a531d3bf98db250864de1ff24c069bdb0129635495660560f25f2b9ef71a95b"
+        }
+      },
+      "skillSelection": [
+        "*"
+      ],
+      "skillsPath": "skills"
     }
   }
 }

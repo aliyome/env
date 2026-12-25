@@ -73,5 +73,11 @@
       "path": "skills",
       "skills": ["*"],
     },
+    {
+      "transport": "git",
+      "source": "https://github.com/quint-co/quint",
+      "path": "skills",
+      "skills": ["*"],
+    },
   ],
 }
