@@ -414,7 +414,7 @@ example validateDraft
 1. **モデルと最小の正常系を書く**: 型・`invariant`・`behavior` と代表 fixture を用意する。
 2. **穴を一覧化する**: `souther-ex --generate` を実行し、未充足の義務（境界 ON/OFF/IN/OUT・分岐・判定・書き換え）に対する候補行（`-> <?>`）を確認する。
 3. **fixture ＋ spread で短く埋める**: `--generate` の出力を丸貼りせず、必要な差分だけ `T { ...base, ... }` に書き直し、`<?>` を期待結果で確定させる（`<?>` が残ると E1934）。
-4. **充足を検証する**: `souther-ex --compact` で差分と抜けを確認する。完了判定は `souther-ex --compact` が `adequate (0 gaps)` を返すこと。
+4. **充足を検証する**: `souther-ex --compact --require-adequate` で差分と抜けを確認する。
 
 ### コマンド実行の注意点
 
@@ -436,3 +436,19 @@ souther-ex --module example.order --behavior validateDraft model.sou model.examp
 # 未充足義務の候補行を生成（期待値は <?> で出力される）
 souther-ex --generate model.sou model.examples.sou
 ```
+
+## よくある問題と解決策
+
+### `undetermined` と `partial` を防ぐモデリング・テスト指針
+
+- **境界座標を派生値で包まない（`rule_unread` / `E2011` 回避）**: 境界解析が直接読める座標はフィールド値および直接の `String.length(x)` / `List.length(x)` / `Set.size(x)` / `Map.size(x)` 等に限られる。`String.length(String.trim(value))`、`String.trim(x) == x`、`Date.daysBetween(DateTime.toDate(a), DateTime.toDate(b))`、プリミティブ `List<String>` 上の `List.all(...)`、同一レコード上の3変数連鎖不等式（`a <= b` かつ `b <= c`）、`List.fold` 戻り値のタプル分解後の分岐は解析不能（`rule_unread`）になる。直接の `String.length(value)`＋正規表現、要素 Newtype `List<Line>`、`DateTime.addDays(n, dt) <= now` を使う。
+- **外部依存 `behavior`（`let` なし）の `not_measured` 解消**: 出力が Sum または入力に分割軸（列挙・`Bool`・`?`）を持つ外部依存 `behavior` は、それ自体に対する `example` 行（`fake` と矛盾しない契約行）を置かないと `not_measured` となりモジュール全体が `undetermined` のまま残る。
+- **型の境界点（`ON` / `IN`）は「その型を入力に取る `behavior`」で踏む**: バリデーション `behavior` の出力として構築しただけでは `data` 自身の境界義務は消えない。フィールド間時系列 `a <= b` も入力位置で `a == b`（`ON`）と `a < b`（`IN`）の双方を与える。
+- **兄弟エラー分岐と純粋サブ処理の分離**: 同一エラー型でフィールド値（理由文字列など）だけが異なる分岐は、期待値を型名のみ（`-> Err`）にすると `REWR arm_as_sibling` が残るため構築式まで書く。複雑な純粋変換は引数のみの `behavior`（`depends on` なし、他 `behavior` の `let` から直接呼出可）に切り出すと、呼び出し側へ fold/rewrite 義務が伝播しない。また大きな `match` の直前で非離脱の `if` 代入を行うと決定規則（`rules`）が直積爆発するため、異常系は先頭 `guard ... else ...` で早期離脱させる。
+
+### エラーと対策
+
+- ブロック内のローカルラムダに引数型注釈 `(x: String) -> ...` を書くと構文エラー（`E2302`）。型注釈が書けるのはトップレベル `let` のみ。
+- 多引数 `fake` で `| (a, _, c) -> ...` や `| (_, _, _) -> ...` のようにタプル要素へ `_` を書くと構文エラー（`E2302`）。`fake` の `_` は行全体のデフォルト `| _ -> ...` 専用であり、個別行には具体値を書く必要がある。
+- 無名ユニオン `List<T> | Err` に対して `| List<T> as xs ->` と型引数付きで `match` すると構文エラー（`E2303`）。また `List.fold` で早期離脱用の Sum を累積する際、初期値 `OkCase([])` を注釈なしで渡すと具体型に推論されて `match` が `E1202` になる。
+- ベース型の `let` 定数や変数との比較（`試行回数 < 最大試行回数`）には自動補完が効かず `E1319` になる（`.value` が必要）。
