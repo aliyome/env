@@ -20,10 +20,12 @@ disable-model-invocation: true
 - secretlint
 - lefthook
 - renovate
+- zizmor
 
 ## CI/CD
 
 - GitHub Actions
+- actionlint
 
 ## ドキュメント
 
