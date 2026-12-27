@@ -12,6 +12,7 @@ java = "temurin"
 # deno = "latest"
 # go = "latest"
 # ruby = "4.0"
+# "github:anomalyco/blood" = { version = "latest", minimum_release_age = "0d" }
 
 # PHP 以下のコマンドでインストールする必要があるが、それでもトラブるから mise で管理しない
 # HP_CONFIGURE_OPTIONS="--with-openssl=$(brew --prefix openssl) --with-iconv=$(brew --prefix libiconv)" mise install
@@ -26,7 +27,6 @@ terraform = "latest"
 "playwright" = "latest"
 "pi" = "latest"
 "worktrunk" = "latest"
-"github:anomalyco/blood" = { version = "latest", minimum_release_age = "0d" }
 # "github:pocketbase/pocketbase" = "latest"
 "github:quint-co/quint" = "latest"
 "github:nyosegawa/speech.cpp" = "latest"
@@ -40,6 +40,11 @@ zizmor = "latest"
 
 # just for me
 "github:aliyome/runboard" = { version = "latest", prerelease = true, minimum_release_age = "0d" }
+
+[tools."github:souther-lang/souther"]
+version = "latest"
+bin = "souther"
+asset_pattern = "souther"
 
 [settings]
 lockfile = true
