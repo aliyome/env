@@ -31,8 +31,7 @@ terraform = "latest"
 "github:quint-co/quint" = "latest"
 "github:nyosegawa/speech.cpp" = "latest"
 "github:nyosegawa/irodori-cpu" = "latest"
-actionlint = "latest"
-zizmor = "latest"
+arbitre = "latest"
 
 # packages
 "npm:yarn" = "1.22.22"
